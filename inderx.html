@@ -1,2 +1,333 @@
-hello my FD
-    
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>聖誕小鎮</title>
+  <style>
+    :root {
+      --night: #10284b;
+      --snow: #f7fbff;
+      --red: #c92f3b;
+      --green: #287a55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      color: #fff;
+      font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: linear-gradient(#07172f 0%, #173c67 58%, #daeaf5 58%, #eef7fb 100%);
+    }
+    .sky {
+      position: fixed;
+      inset: 0 0 42%;
+      background:
+        radial-gradient(circle at 12% 18%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 78% 12%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 58% 28%, #fff 0 1px, transparent 2px),
+        linear-gradient(145deg, transparent 48%, rgba(255,255,255,.08) 49%, transparent 51%);
+      background-size: 91px 91px, 137px 137px, 173px 173px, 100% 100%;
+    }
+    .moon {
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      right: 10%;
+      top: 11%;
+      border-radius: 50%;
+      background: #fff4c8;
+      box-shadow: 0 0 35px rgba(255,244,200,.7);
+    }
+    .moon::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e7dba9;
+      top: 18px;
+      left: 22px;
+      box-shadow: 36px 24px 0 -5px #e7dba9, 12px 53px 0 -7px #e7dba9;
+    }
+    .title {
+      position: absolute;
+      z-index: 20;
+      top: 5%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      white-space: nowrap;
+      text-shadow: 0 3px 12px #07172f;
+    }
+    .title h1 { margin: 0; font-size: clamp(34px, 6vw, 72px); letter-spacing: .12em; }
+    .title p { margin: 6px 0 0; letter-spacing: .25em; opacity: .9; }
+    .snow { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+    .flake {
+      position: absolute;
+      top: -30px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 5px #fff;
+      animation: fall var(--d) linear var(--delay) infinite;
+    }
+    @keyframes fall {
+      0% { transform: translate3d(0,-5vh,0) rotate(0); }
+      100% { transform: translate3d(var(--drift),105vh,0) rotate(540deg); }
+    }
+    .ground {
+      position: absolute;
+      z-index: 3;
+      left: -5%;
+      right: -5%;
+      bottom: -7%;
+      height: 43%;
+      border-radius: 50% 50% 0 0 / 22% 22% 0 0;
+      background: var(--snow);
+      box-shadow: 0 -12px 30px rgba(255,255,255,.45);
+    }
+    .town {
+      position: absolute;
+      z-index: 5;
+      bottom: 23%;
+      left: 2%;
+      width: 35%;
+      height: 28%;
+    }
+    .house {
+      position: absolute;
+      bottom: 0;
+      width: 44%;
+      height: 76%;
+      background: #c54b50;
+      border-radius: 3px 3px 0 0;
+      box-shadow: inset 0 0 0 3px rgba(255,255,255,.12);
+    }
+    .house.two { left: 48%; height: 58%; background: #466b91; }
+    .house::before {
+      content: "";
+      position: absolute;
+      width: 115%;
+      height: 50%;
+      left: -8%;
+      top: -32%;
+      background: #e8edf2;
+      clip-path: polygon(50% 0,100% 100%,0 100%);
+    }
+    .door {
+      position: absolute;
+      width: 24%;
+      height: 44%;
+      left: 38%;
+      bottom: 0;
+      background: #59372d;
+      border-radius: 12px 12px 0 0;
+    }
+    .window {
+      position: absolute;
+      width: 25%;
+      height: 25%;
+      right: 8%;
+      top: 27%;
+      background: #ffd978;
+      border: 4px solid #f5f5f5;
+      box-shadow: 0 0 12px #ffd978;
+      animation: glow 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes glow { to { filter: brightness(1.25); box-shadow: 0 0 22px #ffd978; } }
+    .tree {
+      position: absolute;
+      z-index: 8;
+      left: 50%;
+      bottom: 18%;
+      width: 230px;
+      height: 470px;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 15px 12px rgba(0,0,0,.18));
+    }
+    .tree-part {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: var(--w) solid transparent;
+      border-right: var(--w) solid transparent;
+      border-bottom: var(--h) solid #176847;
+    }
+    .tree-part:nth-child(2) { --w: 62px; --h: 150px; top: 66px; }
+    .tree-part:nth-child(3) { --w: 84px; --h: 170px; top: 145px; }
+    .tree-part:nth-child(4) { --w: 105px; --h: 185px; top: 235px; }
+    .tree .trunk {
+      position: absolute;
+      width: 48px;
+      height: 90px;
+      left: 91px;
+      bottom: 0;
+      background: #6b3d29;
+    }
+    .star {
+      position: absolute;
+      z-index: 12;
+      top: 18px;
+      left: 97px;
+      color: #ffd85a;
+      font-size: 68px;
+      line-height: 1;
+      text-shadow: 0 0 18px #ffd85a;
+      animation: twinkle 1.2s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { to { transform: scale(.82) rotate(12deg); opacity:.75; } }
+    .lights {
+      position: absolute;
+      z-index: 11;
+      inset: 90px 25px 70px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 8%, #ff5555 0 5px, transparent 6px),
+        radial-gradient(circle at 35% 22%, #ffd85a 0 5px, transparent 6px),
+        radial-gradient(circle at 66% 32%, #4bbcff 0 5px, transparent 6px),
+        radial-gradient(circle at 26% 46%, #ff5555 0 5px, transparent 6px),
+        radial-gradient(circle at 72% 58%, #ffd85a 0 5px, transparent 6px),
+        radial-gradient(circle at 48% 70%, #4bbcff 0 5px, transparent 6px);
+      animation: lights 1.2s steps(2) infinite;
+    }
+    @keyframes lights { 50% { filter: brightness(1.6) hue-rotate(40deg); } }
+    .sleigh-flight {
+      position: absolute;
+      z-index: 25;
+      top: 23%;
+      left: -330px;
+      width: 300px;
+      animation: flyAcross 13s linear infinite;
+    }
+    @keyframes flyAcross { to { transform: translateX(calc(100vw + 650px)); } }
+    .santa-wrap { transform: rotate(-3deg); }
+    .sleigh { position: relative; width: 210px; height: 74px; }
+    .basket {
+      position: absolute;
+      width: 150px;
+      height: 58px;
+      right: 0;
+      bottom: 10px;
+      background: #b52b32;
+      border-radius: 10px 10px 55% 30%;
+      border-bottom: 8px solid #792126;
+    }
+    .santa {
+      position: absolute;
+      width: 58px;
+      height: 72px;
+      right: 72px;
+      bottom: 52px;
+    }
+    .santa-head { position:absolute; width:36px; height:36px; left:11px; background:#f1c7a5; border-radius:50%; }
+    .santa-head::before { content:""; position:absolute; width:40px; height:18px; left:-2px; top:-5px; background:#fff; border-radius:20px 20px 8px 8px; box-shadow:0 14px 0 #c92f3b; }
+    .santa-body { position:absolute; width:48px; height:47px; left:5px; bottom:0; background:#c92f3b; border-radius:18px 18px 8px 8px; }
+    .reindeer {
+      position: absolute;
+      width: 88px;
+      height: 65px;
+      left: 0;
+      bottom: 5px;
+    }
+    .reindeer-body { position:absolute; width:54px; height:25px; left:22px; top:24px; background:#9b613c; border-radius:50%; }
+    .reindeer-head { position:absolute; width:29px; height:23px; right:-2px; top:17px; background:#ad7047; border-radius:50%; transform:rotate(-12deg); }
+    .reindeer-head::before,.reindeer-head::after { content:""; position:absolute; width:3px; height:22px; background:#6a422d; top:-16px; transform:rotate(-30deg); }
+    .reindeer-head::before { left:5px; } .reindeer-head::after { right:5px; transform:rotate(30deg); }
+    .reindeer-leg { position:absolute; width:5px; height:28px; background:#70452e; bottom:-16px; transform-origin:top; animation:trot .35s alternate infinite; }
+    .reindeer-leg.l1 { left:30px; } .reindeer-leg.l2 { left:63px; animation-delay:.17s; }
+    @keyframes trot { to { transform:rotate(25deg); } }
+    .gifts { position:absolute; z-index:10; right:9%; bottom:10%; display:flex; align-items:end; gap:8px; }
+    .gift { position:relative; width:66px; height:58px; background:#d84b5d; border:2px solid #fff3; animation:giftBounce 2s ease-in-out infinite; }
+    .gift:nth-child(2) { width:52px; height:44px; background:#4d86b8; animation-delay:.3s; }
+    .gift:nth-child(3) { width:78px; height:68px; background:#e2b94d; animation-delay:.6s; }
+    .gift::before { content:""; position:absolute; width:12px; height:100%; left:calc(50% - 6px); background:#fff; }
+    .gift::after { content:""; position:absolute; width:100%; height:10px; top:18%; background:#fff; }
+    @keyframes giftBounce { 50% { transform:translateY(-8px) rotate(2deg); } }
+    .penguin {
+      position:absolute;
+      z-index:12;
+      left:18%;
+      bottom:8%;
+      width:65px;
+      height:95px;
+      background:#263342;
+      border-radius:50% 50% 42% 42%;
+      animation:waddle 1.2s ease-in-out infinite alternate;
+    }
+    .penguin::before { content:""; position:absolute; width:43px; height:62px; left:11px; bottom:3px; background:#f7f7f7; border-radius:50%; }
+    .penguin::after { content:""; position:absolute; width:14px; height:7px; background:#e7a13d; left:26px; top:35px; clip-path:polygon(0 0,100% 50%,0 100%); }
+    @keyframes waddle { to { transform:rotate(5deg) translateX(8px); } }
+    .hint {
+      position:absolute;
+      z-index:40;
+      left:22px;
+      bottom:18px;
+      padding:9px 14px;
+      border-radius:999px;
+      background:rgba(7,23,47,.72);
+      font-size:13px;
+      backdrop-filter: blur(5px);
+    }
+    @media (max-width: 700px) {
+      .title { top:3%; } .title p { display:none; }
+      .moon { width:65px; height:65px; right:5%; }
+      .tree { width:180px; height:390px; bottom:16%; transform:translateX(-50%) scale(.78); transform-origin:bottom; }
+      .town { width:55%; height:20%; bottom:23%; }
+      .gifts { right:3%; transform:scale(.7); transform-origin:bottom right; }
+      .penguin { left:5%; transform:scale(.75); }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky"><div class="moon"></div></div>
+  <header class="title"><h1>聖誕小鎮</h1><p>MERRY CHRISTMAS</p></header>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <div class="sleigh-flight" aria-hidden="true">
+    <div class="santa-wrap">
+      <div class="reindeer">
+        <div class="reindeer-body"></div><div class="reindeer-head"></div>
+        <div class="reindeer-leg l1"></div><div class="reindeer-leg l2"></div>
+      </div>
+      <div class="sleigh"><div class="santa"><div class="santa-head"></div><div class="santa-body"></div></div><div class="basket"></div></div>
+    </div>
+  </div>
+
+  <div class="town" aria-hidden="true">
+    <div class="house"><div class="door"></div><div class="window"></div></div>
+    <div class="house two"><div class="door"></div><div class="window"></div></div>
+  </div>
+  <div class="tree" aria-label="會閃爍的聖誕樹">
+    <div class="star">★</div>
+    <div class="tree-part"></div><div class="tree-part"></div><div class="tree-part"></div>
+    <div class="lights"></div><div class="trunk"></div>
+  </div>
+  <div class="penguin" aria-label="企鵝"></div>
+  <div class="gifts" aria-hidden="true"><div class="gift"></div><div class="gift"></div><div class="gift"></div></div>
+  <div class="ground"></div>
+  <div class="hint">❄ 點擊畫面可灑下更多雪花</div>
+  <script>
+    const snow = document.getElementById('snow');
+    function addFlakes(count) {
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('i');
+        flake.className = 'flake';
+        const size = Math.random() * 5 + 2;
+        flake.style.width = size + 'px';
+        flake.style.height = size + 'px';
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.opacity = (Math.random() * .65 + .35).toFixed(2);
+        flake.style.setProperty('--d', (Math.random() * 8 + 7) + 's');
+        flake.style.setProperty('--delay', (-Math.random() * 15) + 's');
+        flake.style.setProperty('--drift', (Math.random() * 180 - 90) + 'px');
+        snow.appendChild(flake);
+      }
+    }
+    addFlakes(75);
+    document.body.addEventListener('pointerdown', () => addFlakes(18));
+  </script>
+</body>
+</html>
