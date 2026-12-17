@@ -197,48 +197,76 @@
     .sleigh-flight {
       position: absolute;
       z-index: 25;
-      top: 23%;
-      left: -330px;
-      width: 300px;
-      animation: flyAcross 13s linear infinite;
+      left: -520px;
+      bottom: 10%;
+      width: 520px;
+      height: 150px;
+      animation: flyAcross 16s linear infinite;
     }
-    @keyframes flyAcross { to { transform: translateX(calc(100vw + 650px)); } }
-    .santa-wrap { transform: rotate(-3deg); }
-    .sleigh { position: relative; width: 210px; height: 74px; }
+    @keyframes flyAcross { to { transform: translateX(calc(100vw + 1040px)); } }
+    .santa-wrap { position: relative; width: 520px; height: 150px; transform-origin: bottom center; animation: sleighBounce .55s ease-in-out infinite alternate; }
+    @keyframes sleighBounce { to { transform: translateY(-4px) rotate(-1deg); } }
+    .sleigh {
+      position: absolute;
+      right: 18px;
+      bottom: 12px;
+      width: 220px;
+      height: 78px;
+      border: 8px solid #7a1d24;
+      border-top-width: 12px;
+      border-left: 0;
+      border-radius: 12px 18px 70% 35%;
+      background: #c92f3b;
+      box-shadow: inset 0 -10px 0 #a8242d;
+    }
+    .sleigh::after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      bottom: -22px;
+      width: 180px;
+      height: 24px;
+      border: 7px solid #b88a57;
+      border-top: 0;
+      border-radius: 0 0 100% 100%;
+    }
     .basket {
       position: absolute;
-      width: 150px;
-      height: 58px;
-      right: 0;
-      bottom: 10px;
-      background: #b52b32;
-      border-radius: 10px 10px 55% 30%;
-      border-bottom: 8px solid #792126;
+      inset: 12px 8px 8px 18px;
+      border-radius: 8px 12px 50% 25%;
+      background: #d94a50;
     }
     .santa {
       position: absolute;
-      width: 58px;
-      height: 72px;
-      right: 72px;
-      bottom: 52px;
+      z-index: 2;
+      width: 68px;
+      height: 96px;
+      right: 95px;
+      bottom: 0;
     }
-    .santa-head { position:absolute; width:36px; height:36px; left:11px; background:#f1c7a5; border-radius:50%; }
-    .santa-head::before { content:""; position:absolute; width:40px; height:18px; left:-2px; top:-5px; background:#fff; border-radius:20px 20px 8px 8px; box-shadow:0 14px 0 #c92f3b; }
-    .santa-body { position:absolute; width:48px; height:47px; left:5px; bottom:0; background:#c92f3b; border-radius:18px 18px 8px 8px; }
+    .santa-head { position:absolute; width:42px; height:42px; left:13px; top:0; background:#f1c7a5; border-radius:50%; }
+    .santa-head::before { content:""; position:absolute; width:46px; height:20px; left:-2px; top:-7px; background:#fff; border-radius:22px 22px 8px 8px; box-shadow:0 15px 0 #c92f3b; }
+    .santa-head::after { content:""; position:absolute; width:12px; height:12px; right:-8px; top:-9px; background:#fff; border-radius:50%; }
+    .santa-body { position:absolute; width:58px; height:58px; left:5px; bottom:0; background:#c92f3b; border-radius:22px 22px 10px 10px; box-shadow: inset 0 -10px 0 #aa2630; }
+    .santa-body::after { content:""; position:absolute; width:8px; height:50px; left:25px; top:5px; background:#fff; }
     .reindeer {
       position: absolute;
-      width: 88px;
-      height: 65px;
-      left: 0;
-      bottom: 5px;
+      width: 92px;
+      height: 72px;
+      left: 18px;
+      bottom: 3px;
     }
-    .reindeer-body { position:absolute; width:54px; height:25px; left:22px; top:24px; background:#9b613c; border-radius:50%; }
-    .reindeer-head { position:absolute; width:29px; height:23px; right:-2px; top:17px; background:#ad7047; border-radius:50%; transform:rotate(-12deg); }
-    .reindeer-head::before,.reindeer-head::after { content:""; position:absolute; width:3px; height:22px; background:#6a422d; top:-16px; transform:rotate(-30deg); }
-    .reindeer-head::before { left:5px; } .reindeer-head::after { right:5px; transform:rotate(30deg); }
-    .reindeer-leg { position:absolute; width:5px; height:28px; background:#70452e; bottom:-16px; transform-origin:top; animation:trot .35s alternate infinite; }
-    .reindeer-leg.l1 { left:30px; } .reindeer-leg.l2 { left:63px; animation-delay:.17s; }
+    .reindeer.r2 { left: 105px; bottom: 7px; transform: scale(.92); }
+    .reindeer.r3 { left: 188px; bottom: 3px; transform: scale(.88); }
+    .reindeer-body { position:absolute; width:58px; height:27px; left:20px; top:27px; background:#9b613c; border-radius:50%; }
+    .reindeer-head { position:absolute; width:31px; height:25px; right:-3px; top:19px; background:#ad7047; border-radius:50%; transform:rotate(-12deg); }
+    .reindeer-head::before,.reindeer-head::after { content:""; position:absolute; width:3px; height:26px; background:#6a422d; top:-18px; transform:rotate(-30deg); }
+    .reindeer-head::before { left:6px; } .reindeer-head::after { right:6px; transform:rotate(30deg); }
+    .reindeer-leg { position:absolute; width:5px; height:31px; background:#70452e; bottom:-18px; transform-origin:top; animation:trot .35s alternate infinite; }
+    .reindeer-leg.l1 { left:30px; } .reindeer-leg.l2 { left:67px; animation-delay:.17s; }
     @keyframes trot { to { transform:rotate(25deg); } }
+    .harness { position:absolute; width:92px; height:3px; background:#70452e; left:270px; bottom:33px; transform:rotate(2deg); }
+    .harness::after { content:""; position:absolute; width:35px; height:3px; left:-35px; background:#70452e; transform:rotate(-8deg); }
     .gifts { position:absolute; z-index:10; right:9%; bottom:10%; display:flex; align-items:end; gap:8px; }
     .gift { position:relative; width:66px; height:58px; background:#d84b5d; border:2px solid #fff3; animation:giftBounce 2s ease-in-out infinite; }
     .gift:nth-child(2) { width:52px; height:44px; background:#4d86b8; animation-delay:.3s; }
@@ -288,11 +316,23 @@
 
   <div class="sleigh-flight" aria-hidden="true">
     <div class="santa-wrap">
-      <div class="reindeer">
+      <div class="reindeer r1">
         <div class="reindeer-body"></div><div class="reindeer-head"></div>
         <div class="reindeer-leg l1"></div><div class="reindeer-leg l2"></div>
       </div>
-      <div class="sleigh"><div class="santa"><div class="santa-head"></div><div class="santa-body"></div></div><div class="basket"></div></div>
+      <div class="reindeer r2">
+        <div class="reindeer-body"></div><div class="reindeer-head"></div>
+        <div class="reindeer-leg l1"></div><div class="reindeer-leg l2"></div>
+      </div>
+      <div class="reindeer r3">
+        <div class="reindeer-body"></div><div class="reindeer-head"></div>
+        <div class="reindeer-leg l1"></div><div class="reindeer-leg l2"></div>
+      </div>
+      <div class="harness"></div>
+      <div class="sleigh">
+        <div class="santa"><div class="santa-head"></div><div class="santa-body"></div></div>
+        <div class="basket"></div>
+      </div>
     </div>
   </div>
 
